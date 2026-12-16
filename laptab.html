@@ -10,7 +10,24 @@
     padding: 0;
     box-sizing: border-box;
   }
+/* دکمه افزودن به سبد */
+.add-to-cart {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background: #098641;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
 
+.add-to-cart:hover {
+  background: #0b6e36;
+}
   body {
     font-family: Tahoma, Arial, sans-serif;
     background-color: #dfe2e7;
@@ -38,7 +55,7 @@
   }
 
   /* محتوای اصلی */
-  .container {
+   .container {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
@@ -64,24 +81,6 @@
     gap: 20px;
     padding: 20px 0;
     border-bottom: 2px solid #e0e0e0;
-  }
-
-  
-  .product:last-child {
-    border-bottom: none;
-  }
-
-  .product img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    flex-shrink: 0;
-  }
-
-  .product-info {
-    flex: 1;
   }
 
   .product-info h3 {
@@ -113,27 +112,31 @@
     
   }
 
-  /* واکنش‌گرا برای موبایل */
-  @media (max-width: 600px) {
-    .product {
-      flex-direction: column;
-      text-align: center;
-    }
 
     .product img {
       width: 100%;
       height: auto;
       max-width: 220px;
     }
-  }
+  
 </style>
 </head>
+<script src="by.js" defer></script>
+
+
+
+
+
 <body>
 
   <!-- هدر -->
   <header>
     <h1>Main S Laptap</h1>
     <p>Perfect Laptaps</p>
+    <div style="margin-top:10px; font-size:14px;">
+  🛒 تعداد در سبد:
+  <a href="cart.html" style="color:green" <span id="cart-count">0</span> </div> </a>
+</div>
   </header>
 
   <!-- محتوای اصلی -->
@@ -148,17 +151,19 @@
         <div class="product-info">
           <h3>asus tuf gaming</h3>
           <p class="specs"> صفحه نمایش 144 هرتز |حافظه 2ترا بایت|رم 32 |پردازنده نسل 15 و کارت گرافیک 5090</p>
-          <p class="price">قیمت: 1000000000 تومان</p>
+          <p class="price">قیمت: 1000000000 تومان</p></a>
+          <button class="add-to-cart" onclick="addToCart('asus tuf gaming',1000000000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
-
+      
       <!-- محصول ۲ -->
     <a href= "dell.html" target="_blank" class="product-link"></ahref>  <div class="product">
         <img src="b.jpg" alt="لپ تاپ دل XPS">
         <div class="product-info">
           <h3>Dell XPS 15</h3>
           <p class="specs">پردازنده Core i7-13700H | رم 16GB | حافظه SSD 1TB | نمایشگر 15.6 اینچ OLED</p>
-          <p class="price">قیمت: 512000000 تومان</p>
+          <p class="price">قیمت: 512000000 تومان</p></a>
+          <button class="add-to-cart" onclick="addToCart('dell xps',512000000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
 
@@ -168,10 +173,11 @@
         <div class="product-info">
           <h3>Lenovo LOQ</h3>
           <p class="specs">|rtx4050Core i7 13650hx| رم 16GB | حافظه SSD 512GB | لنوو </p>
-          <p class="price">قیمت: 400000000 تومان</p>
+          <p class="price">قیمت: 400000000 تومان</p></a>
+         <button class="add-to-cart" onclick="addToCart('lenovo LOQ',400000000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
-
+ 
       <!-- محصول ۴ -->
         <a href= "asus vivo book .html" target="_blank" class="product-link"></ahref>
       <div class="product">
@@ -179,8 +185,10 @@
         <div class="product-info">
           <h3>ASUS ROG Zephyrus G14</h3>
           <p class="specs">پردازنده Ryzen 9 7940HS | رم 32GB | کارت گرافیک RTX 4060 | نمایشگر 14 اینچ 165Hz</p>
-          <p class="price">قیمت: 999000000 تومان</p>
+          <p class="price">قیمت: 999000000 تومان</p></a>
+          <button class="add-to-cart" onclick="addToCart('asus rog ',999000000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
+        
       
       </div><!-- محصول ۵ -->
       <a href= "hp laptob .html" target="_blank" class="product-link"></ahref>
@@ -189,7 +197,8 @@
         <div class="product-info">
           <h3>HP Spectre x360</h3>
           <p class="specs">پردازنده Core i7-1355U | رم 16GB | حافظه SSD 1TB | نمایشگر لمسی 13.5 اینچ</p>
-          <p class="price">  قیمت:559600000 تومان</p>
+          <p class="price">  قیمت:559600000 تومان</p></a>
+           <button class="add-to-cart" onclick="addToCart('hp spectre',559600000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
 
@@ -200,7 +209,8 @@
         <div class="product-info">
           <h3>Microsoft Surface Laptop 12</h3>
           <p class="specs">پردازنده Core i7 | رم 8GB | حافظه SSD 256GB | نمایشگر 13.5 اینچ لمسی</p>
-          <p class="price">قیمت: 700000000 تومان</p>
+          <p class="price">قیمت: 700000000 تومان</p></a>
+           <button class="add-to-cart" onclick="addToCart('microsaft surface 12',700000000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
 
@@ -211,7 +221,8 @@
         <div class="product-info">
           <h3>MSI Prestige 14 Evo</h3>
           <p class="specs">پردازنده Core i7-13700H | رم 16GB | حافظه SSD 512GB | نمایشگر 14 اینچ QHD</p>
-          <p class="price">قیمت: 125900000 تومان</p>
+          <p class="price">قیمت: 125900000 تومان</p></a>
+           <button class="add-to-cart" onclick="addToCart('m s i',125900000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
 
@@ -222,19 +233,22 @@
         <div class="product-info">
           <h3>lenovo </h3>
           <p class="specs">پردازنده Ryzen 7 7730U | رم 16GB | حافظه SSD 512GB | وزن 1.25 کیلوگرم</p>
-          <p class="price">قیمت: 223000000 تومان</p>
+          <p class="price">قیمت: 223000000 تومان</p></a>
+ <button class="add-to-cart" onclick="addToCart('lenovo',223000000,'a.webp')">افزودن به سبد خرید شما</button>
         </div>
       </div>
 
     </div>
   </div>
+</body>
+
 
   <!-- فوتر -->
   <footer>
+  
     <p> تمام حقوق این سایت مربوط به اقای مهندس گرکانی میباشد</p>
-    <p>سازنده: مهندس گرکانی
-      شماره دانشجویی :405522085
-    </p>
+    <p>سازنده: مهندس گرکانی</p>
+     <p> شماره دانشجویی :405522085 </p>
   </footer>
 
 </body>

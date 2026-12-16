@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<style>
+ body {
+    font-family: Tahoma, Arial, sans-serif;
+    background-color: #20c9b5;
+    color: #000804;
+    line-height: 1.8;
+ }</style>
+
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>سبد خرید</title>
+</head>
+<body>
+  <h1>🛒 سبد خرید</h1>
+  <div id="cart-items"></div>
+  <div id="total"></div>
+  <a href="laptab.html">بیا و از باقی محصولات دبدن کن</a>
+  <button type="button" class="pay-btn">بیا پول بده</button>
+<p>    مهمون ماباش</p>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    function showCart() {
+      let box = document.getElementById("cart-items");
+      let totalBox = document.getElementById("total");
+
+      if (cart.length === 0) {
+        box.innerHTML = "<p>چیزی بر نداشتی که</p>";
+        totalBox.innerHTML = "";
+        return;
+      }
+
+      let total = 0;
+      box.innerHTML = "";
+
+      cart.forEach(function(item, i) {
+        total += item.price * item.qty;
+        box.innerHTML += "<div>";
+        box.innerHTML += "<h3>" + item.name + "</h3>";
+        box.innerHTML += "<p>" + item.price + " تومان - تعداد: " + item.qty + "</p>";
+        box.innerHTML += "<button onclick='removeItem(" + i + ")'>حذف</button>";
+        box.innerHTML += "<hr></div>";
+      });
+
+      totalBox.innerHTML = "<h2>جمع کل: " + total + " تومان</h2>";
+    }
+
+    function removeItem(i) {
+      cart.splice(i, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      showCart();
+    }
+
+    showCart();
+  </script>
+</body>
+</html>
