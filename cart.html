@@ -1,59 +1,131 @@
-<!DOCTYPE html>
-<style>
- body {
-    font-family: Tahoma, Arial, sans-serif;
-    background-color: #20c9b5;
-    color: #000804;
-    line-height: 1.8;
- }</style>
 
+ <!DOCTYPE html>
+<!-- شروع سند HTML با زبان فارسی و جهت راست‌به‌چپ -->
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <!-- عنوان صفحه -->
   <title>سبد خرید</title>
+  <style>
+    /* استایل کل صفحه: پس‌زمینه آبی آسمونی */
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #177ba3; /* آبی آسمونی */
+      color: #000;
+      padding: 20px;
+    }
+
+
+    /* استایل دکمه‌ها */
+    button {
+      cursor: pointer;
+      padding: 5px 15px;
+      border-radius: 5px;
+      border: none;
+      background: #ff4d4d;
+      color: white;
+    }
+
+    /* استایل دکمه‌های + و - */
+    .qty-btn {
+      background: #2196f3;
+      margin: 0 3px;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
+  <!-- عنوان صفحه -->
   <h1>🛒 سبد خرید</h1>
-  <div id="cart-items"></div>
-  <div id="total"></div>
-  <a href="laptab.html">بیا و از باقی محصولات دبدن کن</a>
-  <button type="button" class="pay-btn">بیا پول بده</button>
-<p>    مهمون ماباش</p>
 
+  <!-- محل نمایش محصولات -->
+  <div id="cart-items"></div>
+
+  <!-- محل نمایش جمع کل -->
+  <div id="total"></div>
+
+  <!-- لینک صفحه محصولات -->
+  <a href="laptab.html">بیا و از باقی محصولات دیدن کن</a>
+
+ 
+    
+          
   <script>
+    /* خواندن سبد خرید از حافظه مرورگر */
     let cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
+    /* نمایش سبد خرید روی صفحه */
     function showCart() {
       let box = document.getElementById("cart-items");
       let totalBox = document.getElementById("total");
 
+      /* اگه سبد خالی بود */
       if (cart.length === 0) {
         box.innerHTML = "<p>چیزی بر نداشتی که</p>";
         totalBox.innerHTML = "";
         return;
       }
+     /* دکمه پرداخت */
+if (cart.length > 0) {
+    box.innerHTML += "<button type='button' class='pay-btn'>پرداخت</button>";
+    box.innerHTML += "<p>مهمون ما باش</p>";
+}
 
-      let total = 0;
-      box.innerHTML = "";
-
+      /* حلقه روی محصولات */
       cart.forEach(function(item, i) {
+        /* محاسبه جمع کل */
         total += item.price * item.qty;
-        box.innerHTML += "<div>";
-        box.innerHTML += "<h3>" + item.name + "</h3>";
-        box.innerHTML += "<p>" + item.price + " تومان - تعداد: " + item.qty + "</p>";
-        box.innerHTML += "<button onclick='removeItem(" + i + ")'>حذف</button>";
-        box.innerHTML += "<hr></div>";
+
+        /* دکمه - فقط اگه تعداد بیشتر از ۱ باشه */
+        let minusBtn = "";
+        if (item.qty > 1) {
+          minusBtn = "<button class='qty-btn' onclick='decreaseQty(" + i + ")'>−</button>";
+  
+        }
+
+        /* ساخت کارت محصول */
+        box.innerHTML += "<div class='cart-item'>" +
+          "<img src='" + item.image + "' alt='" + item.name + "'>" +
+          "<h3>" + item.name + "</h3>" +
+          "<p>" + item.price + " تومان</p>" +
+          "<div>" +
+            minusBtn +
+            "<span style='margin:0 10px;'>تعداد: " + item.qty + "</span>" +
+            "<button class='qty-btn' onclick='increaseQty(" + i + ")'>+</button>" +
+          "</div>" +
+          "<br>" +
+          "<button onclick='removeItem(" + i + ")'>حذف</button>" +
+          "</div>";
       });
 
+      /* نمایش جمع کل */
       totalBox.innerHTML = "<h2>جمع کل: " + total + " تومان</h2>";
     }
 
+    /* افزایش تعداد محصول */
+    function increaseQty(i) {
+      cart[i].qty += 1;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      showCart();
+    }
+
+    /* کاهش تعداد محصول (فقط اگه بیشتر از ۱ باشه) */
+    function decreaseQty(i) {
+      if (cart[i].qty > 1) {
+        cart[i].qty -= 1;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        showCart();
+      }
+    }
+
+    /* حذف کامل محصول */
     function removeItem(i) {
       cart.splice(i, 1);
       localStorage.setItem("cart", JSON.stringify(cart));
       showCart();
     }
 
+    /* اجرای اولیه */
     showCart();
   </script>
 </body>
