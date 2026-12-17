@@ -1,4 +1,108 @@
 <!DOCTYPE html>
+<script src="by.js" defer></script>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی همبرگری</title>
+    <style>
+        /* استایل هدر */
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: Tahoma, sans-serif;
+        }
+
+        /* استایل دکمه همبرگری */
+        /*این قست از هوشمصنوعی گرفته شد*/
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+       
+
+        /* استایل منوی بازشونده */
+        .welcome-menu {
+            position: fixed;
+            top: 0;
+            right: -300px; /* مخفی در سمت راست */
+            width: 300px;
+            height: 100%;
+            background-color: #444;
+            color: #fff;
+            padding: 80px 20px 20px;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+            transition: right 0.3s ease;
+            font-family: Tahoma, sans-serif;
+            font-size: 18px;
+            z-index: 5;
+        }
+
+        .welcome-menu.open {
+            right: 0;
+        }
+
+        .welcome-menu p {
+            margin: 0;
+            text-align: center;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">سایت من</div>
+
+        <!-- دکمه همبرگری -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="منو">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- منوی خوش‌آمدگویی -->
+    <aside class="welcome-menu" id="welcomeMenu">
+        <p>خوش آمدید به سایت 🌟</p>
+    </aside>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const welcomeMenu = document.getElementById('welcomeMenu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            // باز و بسته کردن منو
+            welcomeMenu.classList.toggle('open');
+            // تغییر انیمیشن دکمه
+            hamburgerBtn.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -121,7 +225,7 @@
   
 </style>
 </head>
-<script src="by.js" defer></script>
+
 
 
 
@@ -174,7 +278,7 @@
           <h3>Lenovo LOQ</h3>
           <p class="specs">|rtx4050Core i7 13650hx| رم 16GB | حافظه SSD 512GB | لنوو </p>
           <p class="price">قیمت: 400000000 تومان</p></a>
-         <button class="add-to-cart" onclick="addToCart('lenovo LOQ',400000000,'a.webp')">افزودن به سبد خرید شما</button>
+         <button class="add-to-cart" onclick="addToCart('lenovo LOQ',400000000)">افزودن به سبد خرید شما</button>
         </div>
       </div>
  
