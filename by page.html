@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>پرداخت دمو</title>
+  <style>
+    body { font-family: Tahoma; background:#f0f0f0; display:flex;
+           justify-content:center; align-items:center; height:100vh; margin:0; }
+    .box { background:#fff; padding:24px; border-radius:12px; width:300px; }
+    input, button { width:100%; padding:10px; margin:6px 0;
+                    box-sizing:border-box; font-family:inherit; }
+    .price { text-align:center; color:#0a7; font-size:20px; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="box" id="payBox">
+    <div class="price"  id="finalPrice"> تومان</div>
+    <input id="card" placeholder="شماره کارت" maxlength="16">
+    <input id="exp" placeholder="MM/YY" maxlength="5">
+    <input id="cvv" placeholder="رمز دوم" maxlength="4" type="password">
+    <button onclick="pay()">پرداخت</button>
+    <p style="font-size:11px;color:#999;text-align:center">
+      فقط دمو — هیچ داده‌ای ذخیره یا ارسال نمی‌شود
+    </p>
+  </div>
+
+  <script>
+    function pay() {
+      document.getElementById('card').value = '';
+      document.getElementById('exp').value = '';
+      document.getElementById('cvv').value = '';
+      document.getElementById('payBox').innerHTML =
+        '<h3 style="text-align:center;color:#0a7">پرداخت موفق ✓</h3>';
+    }
+  
+  </script>
+  <script>
+  window.addEventListener('DOMContentLoaded', function() {
+    let savedTotal = localStorage.getItem("totalPrice");
+    if (savedTotal) {
+      document.getElementById("finalPrice").innerText = savedTotal + " تومان";
+    }
+  });
+</script>
+</body>
+</html>

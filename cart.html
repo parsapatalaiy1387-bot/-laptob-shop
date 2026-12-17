@@ -62,7 +62,7 @@
   <a href="laptab.html">بیا و از باقی محصولات دیدن کن</a>
 
   <!-- دکمه پرداخت -->
-  <button type="button" class="pay-btn">بیا پول بده</button>
+  <a href= "by page.html" target="_blank" class="product-link"></ahref><button type="button" class="pay-btn">بیا پول بده</button></a>
 
   <p>مهمون ما باش</p>
 
@@ -110,6 +110,8 @@
           "<button onclick='removeItem(" + i + ")'>حذف</button>" +
           "</div>";
       });
+// بعد از اینکه حلقه forEach تموم شد و total حساب شد:
+localStorage.setItem("totalPrice", total);
 
       /* نمایش جمع کل */
       totalBox.innerHTML = "<h2>جمع کل: " + total + " تومان</h2>";
